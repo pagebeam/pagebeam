@@ -1,6 +1,46 @@
 # Changelog
 
-## Unreleased
+## 0.1.6
+
+### Before-and-after screenshots
+
+- `pagebeam capture` starts the application, follows saved journeys and
+  saves screenshots, then compares them with another revision
+  (`--compare-base`) or another environment (`--compare-environment`). The
+  other revision is checked out separately, so your checkout stays as it is.
+- `capture.environments` say how to start a run: a backend from a URL, a
+  directory, a Compose image or mocked fixtures, a frontend, environment
+  variables, and preparation, fixture and cleanup commands. Each service
+  is ready when its URL answers.
+- Changed files choose the journeys to run (`--base`, `--changed-files`).
+  Screens linked to the change must each get a screenshot, or the run is
+  reported as incomplete. Changes with no screen skip the browser.
+- `shot.route` names the page a screenshot must show, and accepts patterns
+  such as `/files/:id` for records only known while the journey runs.
+- With a model configured, `--mode auto` reads the diff and picks the screen
+  states to compare, including open menus and both responsive widths.
+  `pagebeam session` lets a caller direct a journey step by step over JSON
+  lines.
+- Each run writes `report.md`, `outcome.json` and its screenshots.
+  `--html` adds an HTML page and `--diff-images` adds pixel difference
+  previews.
+- Captures take the `desktop` viewport unless `--viewport` asks for others.
+- Values typed from environment variables are masked in screenshots and
+  reports.
+- The GitHub action runs captures on pull requests.
+
+### Configuration
+
+- `extends` builds a configuration on one or more others, so local and CI
+  setups share journeys.
+- `${env:NAME}`, `${env:NAME:-fallback}` and `{ $env: NAME }` read values
+  from the environment. A missing variable stops the run before anything
+  starts.
+- Seed commands accept an argument list and a `cwd`.
+- A login can be explicitly anonymous.
+- Steps can `press` keys, `type` text, `scroll` and run a `verify` module.
+  `expect` can check a field's value, visible text, and that the element is
+  inside the screenshot.
 
 ### Firefox
 
